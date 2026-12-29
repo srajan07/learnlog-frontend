@@ -27,35 +27,6 @@ communicates with the LearnLog backend through API requests.
 *Feature availability depends on the connected backend and current
 deployment configuration.*
 
-## Screenshots
-
-Add your actual application screenshots to `docs/screenshots/` using the
-filenames below. The image references are ready; replace or rename them
-if your screenshot filenames differ.
-
-### Home page
-
-![LearnLog home page](docs/screenshots/home.png)
-
-### Login
-
-![LearnLog login page](docs/screenshots/login.png)
-
-### Dashboard
-
-![LearnLog dashboard](docs/screenshots/dashboard.png)
-
-### Learning journey
-
-![LearnLog learning journey](docs/screenshots/learning-journey.png)
-
-### Community
-
-![LearnLog community page](docs/screenshots/community.png)
-
-### Profile
-
-![LearnLog profile page](docs/screenshots/profile.png)
 
 ## Tech stack
 
