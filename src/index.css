@@ -237,3 +237,170 @@ textarea:focus {
   text-transform: uppercase;
   color: var(--text-muted);
 }
+/* =========================================
+   LearnLog cohesive product design system
+   Shared by the dashboard, journal, community
+   and account experiences.
+   ========================================= */
+:root {
+  --ll-ink: #17251c;
+  --ll-ink-soft: #405047;
+  --ll-muted: #778278;
+  --ll-paper: #f7f8f2;
+  --ll-surface: #fffefa;
+  --ll-surface-soft: #eff3e9;
+  --ll-line: #e2e8dc;
+  --ll-green: #294a35;
+  --ll-green-deep: #1c3023;
+  --ll-lime: #c4ed78;
+  --ll-lime-soft: #edf7dc;
+  --ll-danger: #a65d55;
+  --ll-radius: 18px;
+  --ll-shadow: 0 12px 34px rgba(31, 53, 37, .055);
+}
+
+html, body { background: var(--ll-paper); color: var(--ll-ink); }
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid rgba(132, 185, 75, .45); outline-offset: 2px; }
+
+/* Authenticated application navigation */
+.learnlog-navbar {
+  background: rgba(255, 254, 250, .94);
+  border-bottom: 1px solid var(--ll-line);
+  box-shadow: 0 4px 20px rgba(28, 48, 35, .035);
+  backdrop-filter: blur(16px);
+}
+.learnlog-navbar-inner {
+  width: min(1180px, calc(100% - 48px));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.learnlog-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ll-ink); font-size: 19px; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
+.learnlog-brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--ll-lime); color: var(--ll-green-deep); font-size: 16px; font-weight: 900; box-shadow: inset 0 0 0 1px rgba(28,48,35,.05); }
+.learnlog-primary-nav, .learnlog-account-nav { display: flex; align-items: center; }
+.learnlog-primary-nav { gap: 7px; margin-left: auto; }
+.learnlog-nav-link { padding: 10px 14px; border-radius: 999px; color: #657267; font-size: 13px; font-weight: 650; transition: .18s ease; }
+.learnlog-nav-link:hover { color: var(--ll-green); background: var(--ll-surface-soft); }
+.learnlog-nav-link.is-active { color: var(--ll-green-deep); background: var(--ll-lime-soft); }
+.learnlog-account-nav { gap: 16px; padding-left: 20px; border-left: 1px solid var(--ll-line); }
+.learnlog-account-link { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: var(--ll-ink); font-size: 13px; font-weight: 650; }
+.learnlog-avatar { display: inline-grid; flex: 0 0 auto; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--ll-green); color: white; font-size: 12px; font-weight: 800; }
+.learnlog-account-name { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.learnlog-account-link.is-active .learnlog-avatar { background: #6b963e; }
+.learnlog-logout, .learnlog-mobile-account button { border: 0; background: transparent; color: #8b6b61; font-size: 12px; font-weight: 700; cursor: pointer; }
+.learnlog-logout:hover, .learnlog-mobile-account button:hover { color: var(--ll-danger); }
+.learnlog-mobile-actions, .learnlog-mobile-nav { display: none; }
+
+/* Shared visual language for existing Tailwind-built content cards */
+.card-surface, .card-surface-elevated,
+div[class*="bg-[#FCFCF9]"][class*="border-[#E2E3DE]"][class*="rounded"],
+article[class*="bg-[#FCFCF9]"][class*="border-[#E2E3DE]"][class*="rounded"] {
+  background: var(--ll-surface);
+  border-color: var(--ll-line);
+  border-radius: var(--ll-radius);
+  box-shadow: var(--ll-shadow);
+}
+.btn-primary, button[class*="bg-[#253044]"], a[class*="bg-[#253044]"] {
+  background: var(--ll-green) !important;
+  border: 1px solid var(--ll-green) !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  font-weight: 700;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.btn-primary:hover, button[class*="bg-[#253044]"]:hover, a[class*="bg-[#253044]"]:hover {
+  background: var(--ll-green-deep) !important;
+  box-shadow: 0 7px 18px rgba(28, 48, 35, .14);
+  transform: translateY(-1px);
+}
+.btn-secondary { border-radius: 999px; border-color: var(--ll-line); background: var(--ll-surface); font-weight: 650; }
+.btn-secondary:hover { background: var(--ll-surface-soft); border-color: #cbd8c4; }
+.badge { background: var(--ll-lime-soft); border-color: #dfebce; color: #49633d; }
+input, select, textarea { border-color: var(--ll-line); border-radius: 12px; background: #fffefa; }
+input:focus, select:focus, textarea:focus { border-color: #91ad78; box-shadow: 0 0 0 3px rgba(196,237,120,.24); }
+
+/* Page rhythm */
+.learnlog-navbar + * { min-width: 0; }
+#root { background: var(--ll-paper); }
+main, .app-main { min-width: 0; }
+[class*="max-w-4xl"], [class*="max-w-3xl"], [class*="max-w-6xl"] { scroll-margin-top: 96px; }
+[class*="border-[#E2E3DE]"] { border-color: var(--ll-line) !important; }
+[class*="text-[#20242B]"], [class*="text-[#17211b]"] { color: var(--ll-ink); }
+[class*="text-[#70757D]"], [class*="text-[#6B7280]"] { color: var(--ll-ink-soft); }
+[class*="text-[#8A8F96]"], [class*="text-[#9A9EA4]"] { color: var(--ll-muted); }
+
+/* Auth screens: a calm, elevated card that belongs to the product */
+.min-h-screen.flex.items-center.justify-center[class*="bg-[#F5F5F0]"],
+.min-h-screen.flex.items-center.justify-center[class*="bg-[#F7F7F3]"] {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(circle at 14% 18%, rgba(196,237,120,.22), transparent 28%), radial-gradient(circle at 88% 82%, rgba(80,122,83,.10), transparent 30%), var(--ll-paper);
+}
+.min-h-screen.flex.items-center.justify-center > div[class*="max-w-sm"] > div[class*="bg-white"],
+.min-h-screen.flex.items-center.justify-center > div[class*="max-w-sm"] > form,
+.min-h-screen.flex.items-center.justify-center > div[class*="max-w-sm"] > div[class*="rounded-2xl"] {
+  border: 1px solid var(--ll-line);
+  border-radius: 24px;
+  background: rgba(255,254,250,.96);
+  box-shadow: 0 24px 70px rgba(31,53,37,.09);
+}
+
+/* Interactive polish and reduced-motion support */
+a, button { transition-duration: .18s; }
+@media (max-width: 760px) {
+  .learnlog-navbar-inner { width: calc(100% - 32px); min-height: 66px; gap: 12px; }
+  .learnlog-primary-nav, .learnlog-account-nav { display: none; }
+  .learnlog-mobile-actions { display: flex; align-items: center; gap: 10px; }
+  .learnlog-menu-toggle { width: 36px; height: 36px; border: 1px solid var(--ll-line); border-radius: 11px; background: var(--ll-surface); color: var(--ll-ink); font-size: 17px; cursor: pointer; }
+  .learnlog-mobile-nav { display: grid; gap: 5px; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 8px 0 16px; }
+  .learnlog-mobile-link { padding: 11px 13px; border-radius: 12px; color: #59685c; font-size: 14px; font-weight: 650; }
+  .learnlog-mobile-link.is-active { background: var(--ll-lime-soft); color: var(--ll-green-deep); }
+  .learnlog-mobile-account { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px 2px; margin-top: 5px; border-top: 1px solid var(--ll-line); color: var(--ll-muted); font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .learnlog-navbar-inner { width: calc(100% - 24px); }
+  .learnlog-brand { font-size: 18px; }
+  .learnlog-brand-mark { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Bring legacy page utility colours into the homepage palette without
+   changing component behavior or data flow. */
+[class*="bg-[#F7F7F3]"] { background-color: var(--ll-paper) !important; }
+[class*="bg-[#FCFCF9]"] { background-color: var(--ll-surface) !important; }
+[class*="bg-[#F0F1EC]"], [class*="bg-[#ECEFEA]"] { background-color: var(--ll-surface-soft) !important; }
+[class*="bg-[#253044]"] { background-color: var(--ll-green) !important; }
+[class*="text-[#253044]"] { color: var(--ll-green) !important; }
+[class*="text-[#587A63]"] { color: #557b45 !important; }
+[class*="border-[#253044]"] { border-color: var(--ll-green) !important; }
+
+/* Page headings and content surfaces */
+[class*="max-w-4xl"] h1, [class*="max-w-3xl"] h1,
+[class*="max-w-6xl"] h1, [class*="max-w-md"] h1 {
+  color: var(--ll-ink);
+  letter-spacing: -.045em;
+}
+[class*="max-w-4xl"] h2, [class*="max-w-3xl"] h2,
+[class*="max-w-6xl"] h2 { letter-spacing: -.035em; }
+article[class*="rounded-xl"], article[class*="rounded-2xl"] {
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+article[class*="rounded-xl"]:hover, article[class*="rounded-2xl"]:hover {
+  border-color: #d3dfc9;
+}
+textarea { min-height: 120px; line-height: 1.65; }
+
+@media (max-width: 640px) {
+  .card-surface, .card-surface-elevated,
+  div[class*="bg-[#FCFCF9]"][class*="border-[#E2E3DE]"][class*="rounded"] {
+    border-radius: 16px;
+  }
+}

@@ -156,6 +156,7 @@ function CommunityPage() {
           <input
             type="text"
             value={searchInput}
+            maxLength={100}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search learning journeys..."
             aria-label="Search learning journeys"
@@ -274,13 +275,13 @@ function CommunityPage() {
                       </div>
                     </Link>
 
-                    <div className="mt-4 flex items-center gap-3">
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
                       <button
                         type="button"
                         onClick={() => handleReaction(post._id)}
                         disabled={reactingPostId === post._id}
                         aria-pressed={!!post.reacted}
-                        className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-all ${
+                        className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm font-medium transition-all ${
                           post.reacted
                             ? "bg-[#E4EFE9] border-[#9FC5B4] text-[#2F6B52] hover:bg-[#D6E8DF]"
                             : "bg-[#F0F1EC] border-[#E2E3DE] text-[#587A63] hover:bg-[#E7EAE2]"
@@ -305,7 +306,7 @@ function CommunityPage() {
 
                       <Link
                         to={`/community/${post._id}#comments`}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#E2E3DE] bg-[#F7F7F3] px-3.5 py-2 text-sm font-medium text-[#70757D] hover:bg-[#F0F1EC] hover:text-[#20242B] transition-all"
+                        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E3DE] bg-[#F7F7F3] px-3.5 py-2 text-sm font-medium text-[#70757D] hover:bg-[#F0F1EC] hover:text-[#20242B] transition-all"
                       >
                         <span>💬</span>
                         <span>Comments</span>

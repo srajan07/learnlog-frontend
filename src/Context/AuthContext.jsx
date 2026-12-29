@@ -59,6 +59,26 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // UPDATE DISPLAYED NAME (after a successful profile save)
+  const updateUser = (updatedUser) => {
+    const fullName = updatedUser?.fullName;
+
+    // Keep the current user if the response is missing or has no name.
+    if (!fullName) return;
+
+    setUser((current) =>
+      current ? { ...current, fullName, name: fullName } : current
+    );
+  };
+
+  // api.js sends this event when the refresh token is rejected
+  useEffect(() => {
+    const handleSessionExpired = () => setUser(null);
+    window.addEventListener("auth:session-expired", handleSessionExpired);
+    return () =>
+      window.removeEventListener("auth:session-expired", handleSessionExpired);
+  }, []);
+
   // CHECK AUTHENTICATION
   const checkAuth = async () => {
     const token = localStorage.getItem("accessToken");
@@ -97,6 +117,7 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
+        updateUser,
       }}
     >
       {children}

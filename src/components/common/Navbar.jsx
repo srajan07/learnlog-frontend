@@ -1,130 +1,75 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthContext";
-import logo from "../../assets/logo.png";
+
+const navItems = [
+  { to: "/dashboard", label: "Overview" },
+  { to: "/community", label: "Community" },
+  { to: "/community/me", label: "My journey" },
+];
 
 function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const displayName = user?.name || user?.fullName || "User";
+  const displayName = user?.name || user?.fullName || "Learner";
   const userInitial = displayName.charAt(0).toUpperCase();
+  const isActive = (path) => location.pathname === path || (path === "/community" && location.pathname.startsWith("/community/") && !location.pathname.startsWith("/community/me"));
 
   const handleLogout = async () => {
     await logout();
     navigate("/login");
   };
 
+  const closeMenu = () => setMobileMenuOpen(false);
+
   return (
-    <header
-      className="w-full bg-[#FCFCF9] border-b border-[#E2E3DE] sticky top-0 z-30"
-      style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}
-    >
-      <div className="w-full max-w-5xl mx-auto px-4 sm:px-8">
-        <div className="h-[60px] flex items-center justify-between">
+    <header className="learnlog-navbar sticky top-0 z-40 w-full">
+      <div className="learnlog-navbar-inner">
+        <Link to="/dashboard" className="learnlog-brand" aria-label="LearnLog overview" onClick={closeMenu}>
+          <span className="learnlog-brand-mark" aria-hidden="true">L</span>
+          <span>LearnLog</span>
+        </Link>
 
-          {/* Logo */}
-          <Link
-            to="/dashboard"
-            className="flex items-center hover:opacity-80 transition-opacity"
-          >
-            <img
-              src={logo}
-              alt="Learnlog logo"
-              className="h-10 sm:h-11 object-contain"
-            />
+        <nav className="learnlog-primary-nav" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <Link key={item.to} to={item.to} className={`learnlog-nav-link ${isActive(item.to) ? "is-active" : ""}`}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="learnlog-account-nav">
+          <Link to="/profile" className={`learnlog-account-link ${location.pathname === "/profile" ? "is-active" : ""}`}>
+            <span className="learnlog-avatar" aria-hidden="true">{userInitial}</span>
+            <span className="learnlog-account-name">{displayName}</span>
           </Link>
-
-          {/* Desktop Profile + Logout */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link
-              to="/profile"
-              className={`flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg border transition-all ${
-                location.pathname === "/profile"
-                  ? "border-[#253044] bg-[#253044] text-white"
-                  : "border-[#E2E3DE] bg-[#FCFCF9] text-[#374151] hover:border-[#C7CBD1] hover:bg-[#F7F7F3]"
-              }`}
-            >
-              <div className="w-5 h-5 rounded-full bg-[#253044] text-white flex items-center justify-center text-[10px] font-bold">
-                {userInitial}
-              </div>
-
-              <span className="max-w-[100px] truncate">
-                {displayName}
-              </span>
-            </Link>
-
-            <button
-              onClick={handleLogout}
-              className="text-xs text-[#8A8F96] hover:text-[#A55D5D] font-medium transition-colors"
-            >
-              Logout
-            </button>
-          </div>
-
-          {/* Mobile Controls */}
-          <div className="flex md:hidden items-center gap-2">
-            <Link
-              to="/profile"
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                location.pathname === "/profile"
-                  ? "bg-[#253044] text-white ring-2 ring-[#E2E3DE]"
-                  : "bg-[#253044] text-white"
-              }`}
-            >
-              {userInitial}
-            </Link>
-
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded-lg text-[#374151] border border-[#E2E3DE] bg-[#FCFCF9] hover:bg-[#F7F7F3] transition-colors"
-              aria-label="Toggle menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? "✕" : "☰"}
-            </button>
-          </div>
+          <button type="button" onClick={handleLogout} className="learnlog-logout">Log out</button>
         </div>
 
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden py-3 border-t border-[#E2E3DE] space-y-1 bg-[#FCFCF9]">
-
-            {/* Profile */}
-            <Link
-              to="/profile"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                location.pathname === "/profile"
-                  ? "bg-[#253044] text-white"
-                  : "text-[#70757D] hover:text-[#20242B] hover:bg-[#F7F7F3]"
-              }`}
-            >
-              Profile
-            </Link>
-
-            {/* Account info + Logout */}
-            <div className="pt-2 border-t border-[#E2E3DE] px-3 flex items-center justify-between gap-3">
-              <span className="text-xs text-[#8A8F96] truncate">
-                Signed in as{" "}
-                <strong className="text-[#374151]">
-                  {displayName}
-                </strong>
-              </span>
-
-              <button
-                onClick={handleLogout}
-                className="text-xs font-semibold text-[#A55D5D] hover:underline shrink-0"
-              >
-                Logout
-              </button>
-            </div>
-          </div>
-        )}
+        <div className="learnlog-mobile-actions">
+          <Link to="/profile" className="learnlog-avatar" aria-label="Open profile">{userInitial}</Link>
+          <button type="button" className="learnlog-menu-toggle" onClick={() => setMobileMenuOpen((open) => !open)} aria-label="Toggle navigation" aria-expanded={mobileMenuOpen}>
+            {mobileMenuOpen ? "✕" : "☰"}
+          </button>
+        </div>
       </div>
+
+      {mobileMenuOpen && (
+        <nav className="learnlog-mobile-nav" aria-label="Mobile navigation">
+          {navItems.map((item) => (
+            <Link key={item.to} to={item.to} onClick={closeMenu} className={`learnlog-mobile-link ${isActive(item.to) ? "is-active" : ""}`}>
+              {item.label}
+            </Link>
+          ))}
+          <div className="learnlog-mobile-account">
+            <span>Signed in as <strong>{displayName}</strong></span>
+            <button type="button" onClick={handleLogout}>Log out</button>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

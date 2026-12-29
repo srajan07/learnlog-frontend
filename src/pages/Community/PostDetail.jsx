@@ -13,6 +13,11 @@ function PostDetail() {
   const [reacted, setReacted] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [commentError, setCommentError] = useState("");
+  const [commentsError, setCommentsError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+  const [actionError, setActionError] = useState({ id: null, message: "" });
+  const [brokenImage, setBrokenImage] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [reacting, setReacting] = useState(false);
   const [comments, setComments] = useState([]);
@@ -46,8 +51,10 @@ function PostDetail() {
       try {
         const response = await getComments(id);
         setComments(response.data);
+        setCommentsError("");
       } catch (error) {
         console.error("Comments error:", error);
+        setCommentsError("Couldn't load comments. Please refresh to try again.");
       } finally {
         setCommentsLoading(false);
       }
@@ -62,12 +69,13 @@ function PostDetail() {
     if (!confirmed) return;
 
     setDeleting(true);
+    setDeleteError("");
     try {
       await deletePost(id);
       navigate("/community");
     } catch (error) {
       console.error("Delete post error:", error);
-      setError(error.response?.data?.message || "Failed to delete this journey entry.");
+      setDeleteError(error.response?.data?.message || "Could not delete this post. Please try again.");
       setDeleting(false);
     }
   };
@@ -81,6 +89,7 @@ function PostDetail() {
     if (commentSubmitting) return;
 
     setCommentSubmitting(true);
+    setCommentError("");
     try {
       const response = await createComment(id, commentText);
       const newComment = response.data;
@@ -88,6 +97,7 @@ function PostDetail() {
       setCommentText("");
     } catch (error) {
       console.error("Error creating comment:", error);
+      setCommentError(error.response?.data?.message || "Could not add your comment.");
     } finally {
       setCommentSubmitting(false);
     }
@@ -129,6 +139,7 @@ function PostDetail() {
     if (commentActionLoading) return;
 
     setCommentActionLoading(true);
+    setActionError({ id: null, message: "" });
     try {
       const response = await updateComment(commentId, editingText);
       const updatedComment = response.data;
@@ -143,6 +154,7 @@ function PostDetail() {
       setEditingText("");
     } catch (error) {
       console.error("Error updating comment:", error);
+      setActionError({ id: commentId, message: error.response?.data?.message || "Could not save your changes. Please try again." });
     } finally {
       setCommentActionLoading(false);
     }
@@ -155,6 +167,7 @@ function PostDetail() {
     if (deletingCommentId) return;
 
     setDeletingCommentId(commentId);
+    setActionError({ id: null, message: "" });
     try {
       await deleteComment(commentId);
       setComments((currentComments) =>
@@ -167,6 +180,7 @@ function PostDetail() {
       }
     } catch (error) {
       console.error("Error deleting comment:", error);
+      setActionError({ id: commentId, message: error.response?.data?.message || "Could not delete the comment. Please try again." });
     } finally {
       setDeletingCommentId(null);
     }
@@ -271,24 +285,29 @@ function PostDetail() {
             )}
           </div>
 
+          {deleteError && (
+            <div role="alert" className="rounded-xl border border-[#E7CECE] bg-[#F8EEEE] px-4 py-3 text-sm text-[#A55D5D]">{deleteError}</div>
+          )}
+
           {/* TITLE */}
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-[#20242B] leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-[#20242B] leading-tight break-words">
             {post.title}
           </h1>
 
           {/* MAIN CONTENT */}
-          <div className="text-base sm:text-lg text-[#20242B] leading-relaxed whitespace-pre-line">
+          <div className="text-base sm:text-lg text-[#20242B] leading-relaxed whitespace-pre-line break-words">
             {post.content}
           </div>
 
           {/* OPTIONAL IMAGE */}
-          {post.image && (
+          {post.image && brokenImage !== post.image && (
             <figure className="pt-4">
               <div className="overflow-hidden rounded-xl border border-[#E2E3DE] bg-[#FCFCF9]">
                 <img
                   src={post.image}
                   alt={post.title || "Note attachment"}
                   className="w-full max-h-[500px] object-contain mx-auto"
+                  onError={() => setBrokenImage(post.image)}
                 />
               </div>
             </figure>
@@ -334,7 +353,7 @@ function PostDetail() {
                 Comments
               </h2>
               <span className="text-xs text-[#8A8F96]">
-                {comments.length}
+                {commentsError && !comments.length ? "" : comments.length}
               </span>
             </div>
 
@@ -342,6 +361,8 @@ function PostDetail() {
             <div className="mb-8">
               <textarea
                 value={commentText}
+                aria-label="Write a comment"
+                maxLength={1000}
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder={
                   user ? "Share your thoughts..." : "Log in to leave a comment"
@@ -349,6 +370,11 @@ function PostDetail() {
                 disabled={!user || commentSubmitting}
                 className="w-full min-h-[100px] resize-none rounded-xl border border-[#E2E3DE] bg-[#FCFCF9] px-4 py-3 text-sm text-[#20242B] placeholder:text-[#8A8F96] outline-none focus:border-[#253044] transition-colors"
               />
+              {commentError && (
+                <div className="mt-2 rounded-xl border border-[#E7CECE] bg-[#F8EEEE] px-4 py-3 text-sm text-[#A55D5D]">
+                  {commentError}
+                </div>
+              )}
 
               <div className="flex justify-end mt-3">
                 <button
@@ -363,12 +389,18 @@ function PostDetail() {
             </div>
 
             {/* COMMENTS LIST */}
+            {commentsError && (
+              <div role="alert" className="rounded-xl border border-[#E7CECE] bg-[#F8EEEE] px-4 py-3 text-sm text-[#A55D5D]">{commentsError}</div>
+            )}
+
             {commentsLoading ? (
               <p className="text-sm text-[#8A8F96]">Loading comments...</p>
             ) : comments.length === 0 ? (
-              <p className="text-sm text-[#8A8F96]">
+              !commentsError && (
+                <p className="text-sm text-[#8A8F96]">
                 No comments yet. Be the first to share your thoughts.
               </p>
+              )
             ) : (
               <div className="space-y-5">
                 {comments.map((comment) => {
@@ -432,6 +464,8 @@ function PostDetail() {
                         <div className="ml-11">
                           <textarea
                             value={editingText}
+                            aria-label="Edit comment"
+                            maxLength={1000}
                             onChange={(e) => setEditingText(e.target.value)}
                             disabled={commentActionLoading}
                             autoFocus
@@ -457,9 +491,12 @@ function PostDetail() {
                           </div>
                         </div>
                       ) : (
-                        <p className="ml-11 text-sm text-[#374151] leading-relaxed whitespace-pre-line">
+                        <p className="ml-11 text-sm text-[#374151] leading-relaxed whitespace-pre-line break-words">
                           {comment.content}
                         </p>
+                      )}
+                      {actionError.id === comment._id && (
+                        <div role="alert" className="ml-11 rounded-xl border border-[#E7CECE] bg-[#F8EEEE] px-4 py-3 text-sm text-[#A55D5D]">{actionError.message}</div>
                       )}
                     </div>
                   );

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthContext.jsx";
 import bg from "../../assets/bg.png";
 import logo from "../../assets/logo.png";
@@ -7,6 +7,7 @@ import logo from "../../assets/logo.png";
 function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const successMessage = useLocation().state?.message;
 
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -49,6 +50,12 @@ function Login() {
         </div>
         {/* Card */}
         <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-md p-7 space-y-5">
+          {successMessage && !error && (
+            <div className="text-xs bg-[#E6F4EA] border border-[#B7E1CD] text-[#137333] p-3 rounded-lg font-medium">
+              {successMessage}
+            </div>
+          )}
+
           {error && (
             <div className="text-xs bg-[#FEE2E2] border border-[#FCA5A5] text-[#DC2626] p-3 rounded-lg font-medium">
               {error}
@@ -57,9 +64,10 @@ function Login() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#374151]">Email</label>
+              <label htmlFor="login-email" className="block text-xs font-semibold text-[#374151]">Email</label>
               <input
                 type="email"
+                id="login-email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -72,10 +80,11 @@ function Login() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#374151]">Password</label>
+              <label htmlFor="login-password" className="text-xs font-semibold text-[#374151]">Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
+                  id="login-password"
                   name="password"
                   value={formData.password}
                   onChange={handleChange}

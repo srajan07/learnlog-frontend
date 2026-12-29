@@ -27,7 +27,7 @@ function ForgotPassword() {
     try {
       await forgotPassword(email.trim());
 
-      setSuccess("OTP sent successfully. Check your email.");
+      setSuccess("If an account exists for this email, we've sent an OTP.");
 
       // Keep the email so the next page knows
       // which account is being verified.

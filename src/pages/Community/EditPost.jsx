@@ -16,6 +16,7 @@ function EditPost() {
 
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
+  const [brokenImage, setBrokenImage] = useState("");
   const [removeExistingImage, setRemoveExistingImage] = useState(false);
 
   const [loading, setLoading] = useState(true);
@@ -26,7 +27,7 @@ function EditPost() {
     async function fetchPost() {
       try {
         const response = await getPost(id);
-        const post = response.data;
+        const post = response.data.post;
 
         const currentUserId = (user?._id || user?.id || "").toString();
         const postAuthorId = post?.user
@@ -107,6 +108,12 @@ function EditPost() {
       return;
     }
 
+    const tagList = formData.tags.split(",").map((tag) => tag.trim()).filter(Boolean);
+    if (tagList.length > 10 || tagList.some((tag) => tag.length > 30)) {
+      setError("Use up to 10 tags of 30 characters each.");
+      return;
+    }
+
     setSaving(true);
     setError("");
 
@@ -181,13 +188,15 @@ function EditPost() {
 
           {/* TITLE */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-[#20242B]">
+            <label htmlFor="post-title" className="text-sm font-medium text-[#20242B]">
               Title <span className="text-[#A55D5D] ml-1">*</span>
             </label>
             <input
               type="text"
+              id="post-title"
               name="title"
               value={formData.title}
+              maxLength={150}
               onChange={handleChange}
               placeholder="e.g. Two Pointers finally clicked for me"
               className="w-full px-4 py-3 bg-[#FCFCF9] border border-[#E2E3DE] rounded-xl text-sm text-[#20242B] placeholder:text-[#8A8F96] outline-none transition-colors focus:border-[#9AA5B5]"
@@ -198,7 +207,7 @@ function EditPost() {
           {/* NOTE */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-4">
-              <label className="text-sm font-medium text-[#20242B]">
+              <label htmlFor="post-content" className="text-sm font-medium text-[#20242B]">
                 Your note <span className="text-[#A55D5D] ml-1">*</span>
               </label>
               <span className="text-xs text-[#8A8F96]">
@@ -206,8 +215,10 @@ function EditPost() {
               </span>
             </div>
             <textarea
+              id="post-content"
               name="content"
               value={formData.content}
+              maxLength={10000}
               onChange={handleChange}
               rows={8}
               placeholder="What did you learn? What helped you understand it?"
@@ -218,7 +229,7 @@ function EditPost() {
 
           {/* IMAGE */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-[#20242B]">
+            <label htmlFor="post-image" className="text-sm font-medium text-[#20242B]">
               Image <span className="ml-2 text-xs font-normal text-[#8A8F96]">optional</span>
             </label>
 
@@ -226,6 +237,7 @@ function EditPost() {
               <label className="flex flex-col items-center justify-center gap-2 w-full px-4 py-8 bg-[#FCFCF9] border border-dashed border-[#E2E3DE] rounded-xl text-sm text-[#8A8F96] cursor-pointer hover:border-[#9AA5B5] transition-colors">
                 <span>Click to upload image (max 5MB)</span>
                 <input
+                  id="post-image"
                   type="file"
                   accept="image/*"
                   onChange={handleImageChange}
@@ -234,11 +246,16 @@ function EditPost() {
               </label>
             ) : (
               <div className="relative max-w-sm overflow-hidden rounded-xl border border-[#E2E3DE]">
-                <img
-                  src={imagePreview}
-                  alt="Preview"
-                  className="w-full max-h-56 object-cover"
-                />
+                {brokenImage === imagePreview ? (
+                  <p className="px-4 py-12 text-sm text-[#8A8F96]">Image couldn't be loaded.</p>
+                ) : (
+                  <img
+                    src={imagePreview}
+                    alt="Preview"
+                    className="w-full max-h-56 object-cover"
+                    onError={() => setBrokenImage(imagePreview)}
+                  />
+                )}
                 <button
                   type="button"
                   onClick={removeImage}
@@ -252,11 +269,12 @@ function EditPost() {
 
           {/* TAGS */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-[#20242B]">
+            <label htmlFor="post-tags" className="text-sm font-medium text-[#20242B]">
               Tags <span className="ml-2 text-xs font-normal text-[#8A8F96]">optional</span>
             </label>
             <input
               type="text"
+              id="post-tags"
               name="tags"
               value={formData.tags}
               onChange={handleChange}

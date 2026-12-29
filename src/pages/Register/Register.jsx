@@ -54,9 +54,10 @@ const Register = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#374151]">Full Name</label>
+              <label htmlFor="register-name" className="block text-xs font-semibold text-[#374151]">Full Name</label>
               <input
                 type="text"
+                id="register-name"
                 name="fullName"
                 value={formData.fullName}
                 onChange={handleChange}
@@ -67,9 +68,10 @@ const Register = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#374151]">Email</label>
+              <label htmlFor="register-email" className="block text-xs font-semibold text-[#374151]">Email</label>
               <input
                 type="email"
+                id="register-email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -80,9 +82,10 @@ const Register = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#374151]">Password</label>
+              <label htmlFor="register-password" className="block text-xs font-semibold text-[#374151]">Password</label>
               <input
                 type="password"
+                id="register-password"
                 name="password"
                 value={formData.password}
                 onChange={handleChange}

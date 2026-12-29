@@ -18,6 +18,7 @@ import EditPost from "./pages/Community/EditPost";
 import PostDetail from "./pages/Community/PostDetail";
 import Sample from "./pages/Dashboard/Sample";
 import Profile from "./pages/Profile/Profile";
+import Landing from "./pages/Landing/Landing";
 
 function App() {
   return (
@@ -141,7 +142,7 @@ function App() {
 
         <Route
           path="/"
-          element={<Navigate to="/dashboard" replace />}
+          element={<Landing />}
         />
         <Route path="/sample" element={<Sample />} />
         <Route

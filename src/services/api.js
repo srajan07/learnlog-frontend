@@ -60,7 +60,11 @@ api.interceptors.response.use(
 
       return api(config);
     } catch (refreshError) {
-      localStorage.removeItem("accessToken");
+      // 401/404 means the server rejected the session. Network errors do not.
+      if ([401, 404].includes(refreshError.response?.status)) {
+        localStorage.removeItem("accessToken");
+        window.dispatchEvent(new Event("auth:session-expired"));
+      }
       return Promise.reject(error);
     }
   }

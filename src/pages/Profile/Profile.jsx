@@ -5,7 +5,7 @@ import api from "../../services/api";
 import { getMyPosts } from "../../services/communityService";
 
 function Profile() {
-  const { user, logout } = useAuth();
+  const { user, logout, updateUser } = useAuth();
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
@@ -40,7 +40,8 @@ function Profile() {
     setMsg({ text: "", type: "" });
 
     try {
-      await api.put("/users/profile", { name });
+      const response = await api.put("/users/profile", { name });
+      updateUser(response.data.data);
 
       setMsg({
         text: "Profile updated successfully!",
@@ -160,12 +161,13 @@ function Profile() {
 
           {/* Name */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#20242B]">
+            <label htmlFor="profile-name" className="text-xs font-semibold text-[#20242B]">
               Name
             </label>
 
             <input
               type="text"
+              id="profile-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full px-3.5 py-2.5 text-sm bg-[#FCFCF9] border border-[#E2E3DE] rounded-xl text-[#20242B] outline-none focus:border-[#9AA5B5]"
@@ -175,12 +177,13 @@ function Profile() {
 
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#20242B]">
+            <label htmlFor="profile-email" className="text-xs font-semibold text-[#20242B]">
               Email
             </label>
 
             <input
               type="email"
+              id="profile-email"
               value={user?.email || ""}
               disabled
               className="w-full px-3.5 py-2.5 text-sm bg-[#F0F1EC] border border-[#E2E3DE] rounded-xl text-[#70757D] cursor-not-allowed"

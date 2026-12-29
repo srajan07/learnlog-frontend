@@ -114,7 +114,7 @@ function VerifyOtp() {
             </h1>
 
             <p className="mt-3 text-sm text-[#70757D] leading-6">
-              Enter the 6-digit OTP we sent to:
+              If an account exists, enter the 6-digit OTP sent to:
             </p>
 
             <p className="mt-1 text-sm font-medium text-[#20242B] break-all">

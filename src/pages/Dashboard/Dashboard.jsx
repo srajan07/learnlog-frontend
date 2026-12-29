@@ -11,6 +11,7 @@ function Dashboard() {
 
   const [recentPosts, setRecentPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   const displayName = user?.name || user?.fullName || "Learner";
   const userInitial = displayName.charAt(0).toUpperCase();
@@ -25,6 +26,7 @@ function Dashboard() {
       setRecentPosts(posts.slice(0, 3));
     } catch (error) {
       console.error("Failed to load recent posts:", error);
+      setLoadError("Couldn't load community notes. Please refresh to try again.");
     } finally {
       setLoading(false);
     }
@@ -117,6 +119,8 @@ function Dashboard() {
             <div className="bg-[#FCFCF9] border border-[#E2E3DE] rounded-xl p-5 text-sm text-[#8A8F96]">
               Loading notes...
             </div>
+          ) : loadError ? (
+            <div role="alert" className="rounded-xl border border-[#E7CECE] bg-[#F8EEEE] px-4 py-3 text-sm text-[#A55D5D]">{loadError}</div>
           ) : recentPosts.length > 0 ? (
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
